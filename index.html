@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمایشگاه مجموعه‌ها</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header role="banner">
+            <h1 id="main-title">آزمایشگاه مجموعه‌ها</h1>
+        </header>
+
+        <main role="main">
+            <section id="controls" aria-labelledby="controls-heading">
+                <h2 id="controls-heading" class="sr-only">کنترل‌های اصلی</h2>
+                <button id="startBtn" class="btn btn-primary" aria-label="شروع عملیات روی مجموعه‌ها">شروع عملیات</button>
+                <button id="showSetsBtn" class="btn btn-secondary" aria-label="نمایش تمام مجموعه‌های موجود">نمایش همه مجموعه‌ها</button>
+                <button id="addSetBtn" class="btn btn-success" aria-label="ایجاد مجموعه جدید">➕ مجموعه جدید</button>
+            </section>
+
+            <section id="step" aria-live="polite">
+                <!-- محتوای پویا -->
+            </section>
+
+            <section id="sets-list" class="sets-list" style="display: none;" aria-label="لیست مجموعه‌ها">
+                <!-- لیست مجموعه‌ها -->
+            </section>
+        </main>
+    </div>
+
+    <!-- کیبورد ریاضی هوشمند -->
+    <div id="keyboard" class="keyboard" role="dialog" aria-label="کیبورد ریاضی">
+        <div class="keyboard-header">
+            <span>⌨️ کیبورد ریاضی</span>
+            <button type="button" class="btn-close-kb" aria-label="بستن کیبورد">✖</button>
+        </div>
+        
+        <div class="keyboard-rows">
+            <!-- ردیف اعداد -->
+            <div class="keyboard-row">
+                <button type="button" class="btn-keyboard" data-symbol="1" aria-label="عدد یک">1</button>
+                <button type="button" class="btn-keyboard" data-symbol="2" aria-label="عدد دو">2</button>
+                <button type="button" class="btn-keyboard" data-symbol="3" aria-label="عدد سه">3</button>
+                <button type="button" class="btn-keyboard" data-symbol="4" aria-label="عدد چهار">4</button>
+                <button type="button" class="btn-keyboard" data-symbol="5" aria-label="عدد پنج">5</button>
+                <button type="button" class="btn-keyboard" data-symbol="6" aria-label="عدد شش">6</button>
+                <button type="button" class="btn-keyboard" data-symbol="7" aria-label="عدد هفت">7</button>
+                <button type="button" class="btn-keyboard" data-symbol="8" aria-label="عدد هشت">8</button>
+                <button type="button" class="btn-keyboard" data-symbol="9" aria-label="عدد نه">9</button>
+                <button type="button" class="btn-keyboard" data-symbol="0" aria-label="عدد صفر">0</button>
+            </div>
+
+            <!-- ردیف عملیات اصلی -->
+            <div class="keyboard-row">
+                <button type="button" class="btn-keyboard" data-symbol="∪" aria-label="نماد اتحاد">∪</button>
+                <button type="button" class="btn-keyboard" data-symbol="∩" aria-label="نماد اشتراک">∩</button>
+                <button type="button" class="btn-keyboard" data-symbol="−" aria-label="نماد تفاضل">−</button>
+                <button type="button" class="btn-keyboard" data-symbol="⊂" aria-label="نماد زیرمجموعه سره">⊂</button>
+                <button type="button" class="btn-keyboard" data-symbol="⊆" aria-label="نماد زیرمجموعه">⊆</button>
+                <button type="button" class="btn-keyboard" data-symbol="∈" aria-label="نماد عضویت">∈</button>
+                <button type="button" class="btn-keyboard" data-symbol="∉" aria-label="نماد عدم عضویت">∉</button>
+                <button type="button" class="btn-keyboard" data-symbol="∅" aria-label="نماد مجموعه تهی">∅</button>
+            </div>
+            
+            <!-- ردیف مجموعه‌های جهانی -->
+            <div class="keyboard-row">
+                <button type="button" class="btn-keyboard" data-symbol="ℕ" aria-label="مجموعه اعداد طبیعی">ℕ</button>
+                <button type="button" class="btn-keyboard" data-symbol="𝕎" aria-label="مجموعه اعداد حسابی">𝕎</button>
+                <button type="button" class="btn-keyboard" data-symbol="ℤ" aria-label="مجموعه اعداد صحیح">ℤ</button>
+                <button type="button" class="btn-keyboard" data-symbol="ℚ" aria-label="مجموعه اعداد گویا">ℚ</button>
+                <button type="button" class="btn-keyboard" data-symbol="ℝ" aria-label="مجموعه اعداد حقیقی">ℝ</button>
+                <button type="button" class="btn-keyboard" data-symbol="ℚ′" aria-label="مجموعه اعداد گنگ">ℚ′</button>
+            </div>
+            
+            <!-- ردیف نمادهای ویژه -->
+            <div class="keyboard-row">
+                <button type="button" class="btn-keyboard" data-symbol="√" aria-label="نماد رادیکال">√</button>
+                <button type="button" class="btn-keyboard" data-symbol="π" aria-label="عدد پی">π</button>
+                <button type="button" class="btn-keyboard" data-symbol="∞" aria-label="نماد بی‌نهایت">∞</button>
+                <button type="button" class="btn-keyboard" data-symbol="⁄" aria-label="نماد کسری">⁄</button>
+                <button type="button" class="btn-keyboard" data-symbol="|" aria-label="نماد قدر مطلق">|</button>
+                <button type="button" class="btn-keyboard" data-symbol="," aria-label="ویرگول">,</button>
+            </div>
+            
+            <!-- ردیف پرانتز و آکولاد -->
+            <div class="keyboard-row">
+                <button type="button" class="btn-keyboard" data-symbol="(" aria-label="پرانتز باز">(</button>
+                <button type="button" class="btn-keyboard" data-symbol=")" aria-label="پرانتز بسته">)</button>
+                <button type="button" class="btn-keyboard" data-symbol="{" aria-label="آکولاد باز">{</button>
+                <button type="button" class="btn-keyboard" data-symbol="}" aria-label="آکولاد بسته">}</button>
+                <button type="button" class="btn-keyboard space-btn" data-symbol=" " aria-label="فاصله">فاصله</button>
+                <button type="button" class="btn-keyboard backspace-btn" data-symbol="backspace" aria-label="پاک کردن">⌫</button>
+            </div>
+        </div>
+        
+        <div class="keyboard-footer">
+            <small>از کیبورد دستگاه برای تایپ حروف و از این کیبورد برای نمادها استفاده کنید</small>
+        </div>
+    </div>
+
+    <button type="button" id="kbBtn" class="kb-toggle" aria-label="باز کردن کیبورد ریاضی">⌨️</button>
+
+    <!-- دکمه دیباگ مخفی -->
+    <button type="button" id="debugBtn" class="debug-toggle" aria-label="دیباگ برنامه" title="برای توسعه‌دهندگان">🐛</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
